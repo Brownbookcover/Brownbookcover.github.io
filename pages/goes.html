@@ -1,5 +1,12 @@
 <!DOCTYPE html>
 <html>
+<head>
+<style>
+table, th, td {
+  border:1px solid black;
+}
+</style>
+</head>
 <body>
     <nav>
     <a href="../index.html">Home</a> |
@@ -13,6 +20,7 @@
     </video>
     <p>
         My journey started when I saw a <a href="https://www.youtube.com/saveitforparts">Save It For Parts</a> where he used a little handheld antenna to talk to NOAA Polar Orbitting satellites.<br>
+        I ended up going out and buying a little 50 dollar kit that included a basic handheld antenna along with a SDR converter (Provide Link). I bought these early this year so I ended up running my tests around Jan 2026 <br>
         These satellites mainly NOAA 15,18, and 19 orbit the earth much like the ISS does, i.e. multiple times a day (if I remeber correctly these satellites orbit the earth about every hour and a half).<br>
         Because of this multiple times a day you can go outside with the little handheld antenna and use some sort of SDR software (in my situation SDR++) to pull down and decode satellite imagery<br>
         of the portion of the world that the satellite is above at the time.<br>
@@ -36,5 +44,254 @@
             Example of an FM Broadcast I was able to listen in to using the antenna along with SDR++
         </figcaption>
     </figure>
+    <p>
+        <br>
+        To explain some of the more technically things (as much as I can being self taught) this antenna takes down a signal in a typical radio format by having the signal pass over the middle of the two ends. <br>
+        The SDR or Software Defined Radio is the block that sits between the antenna and your computer and converts the analog radio signal to a signal that the computer can interet while also sometimes boosing the signal <br>
+        To start with I have to wait for a pass of the satellite that is at good height and angle. The satellite might pass overhead every couple hours but each pass is in a much different part of the sky, <br>
+        sometimes it can be directly overhead while sometimes it can be close to the horizon or even past the horizon. Because of this I would only get 1 maybe 2 passes a day with some of them being at off hours. <br>
+        When the satellite passes overhead you position the antenna with the butt being the direction its coming from with the opening facing where its going so the satellite passes over the center. <br>
+        Once you get a good signal in SDR++ you hit record and wait for the entire pass to be done and if you are lucky by the end you will have a pass like below. This is from Save it For Parts <br>
+        as I never got a good pass (for reasons I will explain after). <br><br>
+        Put Image Here <br><br>
+        For a couple nights over the next week I went out and tried my best to capture the satellites but for whatever reason I could never seem to get a signal. I thought I was doing this wrong and <br>
+        did some research and finally found my answer. For whatever reason all of the mostly recent guides I were following forgot to mention that in Aug of 2025 the American Goverment sunsetted <br>
+        every single NOAA Polar Orbitting Satellite and switched over to mainly using the Geostationary GOES Satellite for all weather information as the NOAA satellites pretty much only existed for <br>
+        enthusiats and teaching as this point. That really sucked to read as I spent all this time trying to talk to them and now the only American satellites I could communicate with were the GOES satellites <br>
+        which, since they were in Geostationary orbit, much further from the earth, I would need much more percise (and expensive) tools to use. There was however one ray of sunshine as the Europeans and <br>
+        Russians both has polar satellites that were open to pull data down even if they were a bit harder to configure and use than the Americans. (Russian's Meteor Satellites espeically seemed really cool) <br><br><br>
+        So with me now needing to connect to Russian or European satellites what do you think I did next? Wait 10 months to buy a Geostaitionary able antenna and spend about 300 dollars when I already had the equipment for orbiting satellites? <br>
+        Well if not you were wrong. As an early birthday gift to myself early in October I bought a <a href="https://www.amazon.com/dp/B08HGQXC7C">Nooelec GOES Antenna Bundle</a> and a <a href="https://www.amazon.com/dp/B01M31QRKM">tripod stand</a> for it. <br>
+        I got this later that week and through following the Nooelec guide (mostly as weeks before I bought it they updated the mount and didn't update the documentation so I needed to spend days buying random tools and shit to get it built). <br>
+        But either way by the end I had this stunning antenna.<br><br>
+        Put image here <br><br>
+        Once I had the antenna built I was able to use <a href="https://www.dishpointer.com/">Dishpointer</a> a free resource that can tell you the azimuth and elevation to any geostationary sattelite in orbit given an address or lat and long. <br>
+        The satellite I wanted to connect to is GOES East or GOES-19, GOES East is whatever satellite is currently housed in that zone so as of writing this (and until like 2036 assuming no malfunctions) that satellite is GOES-19. <br>
+        To explain a bit geostationary satellites and why I needed to buy new equipment I'll explain a bit the difference and what makes geostationary so hard to connect to. So orbiting satellites zip around the earth realitvely<br>
+        close to the surface. This means you can use a pretty low power antenna (and even a police scanner if you are good) to connect to it. However, geo satellites orbit much MUCH further away, so much so that their reativley slow <br>
+        speed is offset by their distance meaning that they stay in the same spot of the sky, day in and day out. This means that once you tune your direction assuming you don't move it and your antenna is powerful and percise enough <br>
+        to offset the distance you can pull down constant information. Now for the different satellites, the entire earth is covered by these satellites and most of them (US, Europe and Japan) have data sharing agreements. There is <br>
+        GOES East and GOES West which covers the Atlantic Ocean and contentinal Americas (East) and the other covers most of the Americas and most of the Pacific (West) The rest of the Pacific and parts of Western Asia and Oceania is covered by Himawari (Japan) <br>
+        and Fengyun (China), which only Japan I would have access too. For the rest of the world the European (Meterosat), Russian (Elektro) and Indian (INSAT) cover the rest of Asia along with Europe, Africa and Eastern Atlantic. <br>
+        Obviously since the satellite needs to be in view in the sky and I live in the Eastern US this limits my Satellites to either GOES East or West with GOES East being the more intresting as West is mostly the Pacific Ocean since <br>
+        the US has many strategic bases and East already gives a great view of the contential US. I've included what GOES East and West sees below <br><br>
+        Put image here <br><br>
+        However not all is lost for other nations. Not only does the Japanese satellite have data sharing access but it also unlike the European sattelite also sends periodic (every 1hr or so) data to GOES West to be able to be downloaded <br>
+        with West's usual ~30 min data dump. I have not actually connected to West yet as the angle is a bit weird but I would actually be able to see some data if I did one day (sadly West does not relay this data from Japan to East, so I need to connect to West itself). <br>
+        This leaves GOES East as my satellite of choice. Now there is also two levels of data being sent down, HRIT (High Rate Information Transmission) and GRB (GOES Rebroadcast) the main difference is of the 16 bands on board only 7 get sent down on HRIT and they are<br>
+        less quality (2km/pixel instead of 0.5km/pixel). Now you might be asking why would you ever pull down HRIT and its data rate. GRB is INSANLY dense, in the week I was running my antenna continously my folder of data ended up being around 90GB, this is because <br>
+        HRIT stores about 400kbps of data, GRB on the otherhand pulls down 31MBps requiring a PCI-E card based input (as USB cannot transfer that fast) along with at least 1-2TB of storage PER DAY.<br>
+        Another reason it is so much higher is most of HRIT data is sent every 30 minutes while GRB is sent every 10-15 minutes leader to 3x-4x the images (which are also way higher quality) Oh and did I mention you need much more specilized equipment <br>
+        including at least a 10ft dish (my meter dish for HRIT is already cumbersome enough). Sadly this means that the bueatiful full color images you see from GOES online is not possible as those colors are made by combining the 2 visible light bands (1 and 2) <br>
+        along with Band 3, which while being infared is close enough to Green to allow RGB rebuilds. However HRIT can get close enough, while HRIT doesnt have Band 1 or 3 it does have Band 2 or the Red Band. Using this along with one of the Infared Band (13) <br>
+        and a lookup table it is able to make what they call "False Color". While not being as vibrant as real GeoColor (what they call Band 1,2,3 builds) it is close enough and leads to image as seen on the home page. <br>
+        Below I have included a table that I stole from the wonderful people at <a href="https://www.ospo.noaa.gov/operations/goes/hrit/index.html">NOAA</a> that so eliquently explains all 7 bands HRIT recieves along with the other special goodies I'll explain later.
+        <table>
+            <tr>
+                <th>VCID Number</th>
+                <th>Name</th>
+                <th>GOES East</th>
+                <th>GOES West</th>
+                <th>Frequency (mins)</th>
+                <th>Priority</th>
+                <th>Format</th>
+                <th>Resolution (image only)</th>
+            </tr>
+            <tr>
+                <th>0</th>
+                <th>Admin Text</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>60</th>
+                <th>1</th>
+                <th>Text Messages</th>
+                <th>N/A</th>
+            </tr>
+            <tr>
+                <th>1</th>
+                <th>Mesoscale CMI</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>15</th>
+                <th>12</th>
+                <th>HRIT/LRIT Image</th>
+                <th>0.5km (B2), 2km (B7+13)</th>
+            </tr>
+            <tr>
+                <th>2</th>
+                <th>CMI Band 2</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>30</th>
+                <th>7</th>
+                <th>HRIT/LRIT Image</th>
+                <th>2km</th>
+            </tr>
+            <tr>
+                <th>7</th>
+                <th>CMI Band 7</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>30</th>
+                <th>6</th>
+                <th>HRIT/LRIT Image</th>
+                <th>2km</th>
+            </tr>
+            <tr>
+                <th>8</th>
+                <th>CMI Band 8</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>30</th>
+                <th>8</th>
+                <th>HRIT/LRIT Image</th>
+                <th>2km</th>
+            </tr>
+            <tr>
+                <th>9</th>
+                <th>CMI Band 9</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>30</th>
+                <th>9</th>
+                <th>HRIT/LRIT Image</th>
+                <th>2km</th>
+            </tr>
+            <tr>
+                <th>13</th>
+                <th>CMI Band 13</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>30</th>
+                <th>5</th>
+                <th>HRIT/LRIT Image</th>
+                <th>2km</th>
+            </tr>
+            <tr>
+                <th>14</th>
+                <th>CMI Band 14</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>30</th>
+                <th>10</th>
+                <th>HRIT/LRIT Image</th>
+                <th>2km</th>
+            </tr>
+            <tr>
+                <th>15</th>
+                <th>CMI Band 15</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>30</th>
+                <th>11</th>
+                <th>HRIT/LRIT Image</th>
+                <th>2km</th>
+            </tr>
+            <tr>
+                <th>16</th>
+                <th>G19 CMI Band 13</th>
+                <th>X</th>
+                <th>&check;</th>
+                <th>60</th>
+                <th>17</th>
+                <th>HRIT/LRIT Image</th>
+                <th>4km</th>
+            </tr>
+            <tr>
+                <th>17</th>
+                <th>G18 CMI Band 13</th>
+                <th>&check;</th>
+                <th>X</th>
+                <th>60</th>
+                <th>17</th>
+                <th>HRIT/LRIT Image</th>
+                <th>4km</th>
+            </tr>
+            <tr>
+                <th>20</th>
+                <th>EMWIN – High Priority</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>Continuous</th>
+                <th>1</th>
+                <th>Text</th>
+                <th>N/A</th>
+            </tr>
+            <tr>
+                <th>21</th>
+                <th>EMWIN - Graphics</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>15–60</th>
+                <th>3</th>
+                <th>GIF/JPEG</th>
+                <th>N/A</th>
+            </tr>
+            <tr>
+                <th>22</th>
+                <th>EMWIN – Low Priority</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>Continuous</th>
+                <th>2</th>
+                <th>Text</th>
+                <th>N/A</th>
+            </tr>
+            <tr>
+                <th>24</th>
+                <th>NHC Maritime Graphics</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>Variable</th>
+                <th>14</th>
+                <th>GIF/JPEG</th>
+                <th>N/A</th>
+            </tr>
+            <tr>
+                <th>25</th>
+                <th>GOES-E/W Level 2+ Products</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>Variable</th>
+                <th>15</th>
+                <th>HRIT/LRIT Image</th>
+                <th>2-10km</th>
+            </tr>
+            <tr>
+                <th>32</th>
+                <th>DCS Data</th>
+                <th>&check;</th>
+                <th>&check;</th>
+                <th>Continuous</th>
+                <th>4</th>
+                <th>DCS Format</th>
+                <th>N/A</th>
+            </tr>
+            <tr>
+                <th>60</th>
+                <th>Himawari-9</th>
+                <th>X</th>
+                <th>&check;</th>
+                <th>60</th>
+                <th>16</th>
+                <th>HRIT/LRIT Image</th>
+                <th>4km</th>
+            </tr>
+        </table>
+        <br><br>
+        While this table seems intimidating most of this is stuff I have already talked about or things that are not that important. The priority is just what it sounds like, when sending data the satellite will send <br>
+        highest priority first and even when sending things if something comes into the queue of a higher priority it will stop the transmission of the lower prio thing to send the higher before resuming once it is done <br>
+        (I saw this a bunch during my week, I would get an image half way downloaded and it wouldn't finish for 10 mins as things of higher priority kept kicking it back). Admin text is just something you get when you first <br>
+        turn on, it just has basic info about the satellite and a copy of what each band is, in my week long run it only ever sent 1 admin text, the initialization one but im assuming if there is ever downtime for maintence <br>
+        it notifies via this VCID. VCID 1-17 is what I've already mentioned, it is the 7 visible/infared bands that I have access to on HRIT. The NHC Maritime Graphics is just what it sounds like. 2-3 times a day it sends a couple <br>
+        images that show tides, wind speed, fronts and the such for martitime uses. Other than that the last important things is the meat of the files (not size but amount) the EMWIN files <br><br>
+        EMWIN stands for Emergency Managers Weather Information Network and is the less pretty but more important part of this satellite. While the bands are all images that the satellite took on board the EMWIN data is data <br>
+        from weather stations around the nation (and globe). This data is sent from satellites at these stations to the GOES satellite which is then rebroadcasted down to people like me. Ever hear the phrase "Partly cloudy, with a low around 41. Calm wind." <br>
+        or "A 20 percent chance of showers. Partly sunny, with a high near 58." These are standerdized weather reporting syntax and reports that is created by these stations and rebroadcasted for use my local weather reports, websites and the such. <br>
+        All of this data for EVERY SINGLE station in the United States and beyond is sent down contionously multiple times an hour. You can see why this leads to a mass amount of files. For my week long run while the IMAGE folder with every HRIT image is 79GB it is only 20k files (still so many) <br>
+        the EMWIN folder however while being a comparitive 3GB might seem small the folder has 169,216 files with the naming scheme being downright horrendous as seen below<br><br>
+        Put Image Here <br><br>
+        While this data is fasinating in its own way creating a system that can automatically find the reports local to me seems downright daunting still to me now so I mainly looked at the pretty pictures I got down. Speak of the devil lets talk about those.<br>
+    </p>
 </body>
 </html>
